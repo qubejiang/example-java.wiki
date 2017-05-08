@@ -66,19 +66,22 @@
     
     Verify data is loaded by listing toolchains, opinions and endpoints.
     
-    If you are trying to build jarvis-apis project, make sure the jarvis tool chain is available:
+    If you are trying to build jarvis-apis project, make sure the "Qubeship-Jarvis-Toolchain" is available:
     ``` bash
     qube toolchain get --toolchain-id 5909a34697b368001ead237a 
     ```
    
-6.  If not sure, just remove old projects:
+6.  If not sure, just remove all old projects:
     ```bash
     qube project list
     qube project delete --project-id <copy the ID from the list command results>
     ```
 
-8. Fixed bear token in Jenkins: use qubeshiq master token
-
+7. Fixed bear token in Jenkins: use qubeshiq master token
+    ```bash
+    qube auth print-access-token --master
+    ```
+    go to your local Jenkins [http://192.168.99.100:8080](http://192.168.99.100:8080). Make sure you are logged-in. If not, click "log in" button on the top right corner. Click "Credentials" at the left. A list of credentials will be shown. Click "Qubeship_vault_token" at the "name column" then click "update" at the left. Past the master token you got by running "qube auth" command. Then click save to make the change permanent. 
 
 # Build a project (jarvis-apis):
 1.  to create a new project you can use service-create command.
@@ -92,6 +95,15 @@
   
     Be sure "qube project list" gives your the correct toolchain name: "Qubeship-Jarvis-Toolchain". If you miss-typed the ID, "Default toolchain" will be used silently.
 
-2.  Checked github EE web hook, keep the one with correct project id
-3.  Re-deliver notification payloads.
-4.  Checked listener: docker logs -f bootstrap_git_listener_1
+2.  Go to your Github enterprise page of the repository for the project (jarvis-api). Click "Settings". Then click "Hooks & services". Make sure there is one hook using the project-id you got from service-create.
+
+3.  If your project is not building, try to "Re-deliver notification payloads". Alternatively, you can trigger a build by running 
+    ```
+    qube project start --project-id <your current project id>
+    ```
+
+4.  If the problem still here, try to check the logs:
+    ```
+    docker logs -f bootstrap_git_listener_1
+    docker logs -f bootstrap_qube_builder_1
+    ```
