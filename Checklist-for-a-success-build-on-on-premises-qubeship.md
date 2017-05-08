@@ -1,4 +1,4 @@
-# Pre-conditions:
+# Preparation:
 1. Check the environment variables in your .bash_profile/.bashrc:
     * Ensure ENV_TYPE=dev-opprem
     * Ensure some exports:
@@ -77,11 +77,15 @@
     qube project delete --project-id <copy the ID from the list command results>
     ```
 
-7. Fixed bear token in Jenkins: use qubeshiq master token
+7. Update Jenkins configuration to use qubeship master token
+   * Get the master token
     ```bash
     qube auth print-access-token --master
     ```
-    go to your local Jenkins [http://192.168.99.100:8080](http://192.168.99.100:8080). Make sure you are logged-in. If not, click "log in" button on the top right corner. Click "Credentials" at the left. A list of credentials will be shown. Click "Qubeship_vault_token" at the "name column" then click "update" at the left. Past the master token you got by running "qube auth" command. Then click save to make the change permanent. 
+   * go to your local Jenkins [http://192.168.99.100:8080](http://192.168.99.100:8080). Make sure you are logged-in. If not, click "log in" button on the top right corner.
+   * Click "Credentials" at the left. A list of credentials will be shown. 
+   * Click "Qubeship_vault_token" at the "name" column then click "update" at the left.
+   * Paste the master token you got above. Then click save to make the change permanent. 
 
 # Build a project (jarvis-apis):
 1.  to create a new project you can use service-create command.
