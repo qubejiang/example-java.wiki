@@ -43,7 +43,7 @@
 2. run following command in bootstrap repository, to update images.
    ```
    ./down.sh
-   ./run.sh  and start
+   ./run.sh
    ```
 3.  Be sure to run `qube_dstination http://192.168.99.100:9080`, to point your qube command to local docker host.
 4.  Get the most recent CLI:
@@ -58,7 +58,7 @@
     qube endpoints list
     ```
 
-    If not, dump and load from production:
+    If not, dump and load from production environment:
     ``` bash
     bootstrap/mongo_dump.sh
     bootstrap/mongo_load.sh
